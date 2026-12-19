@@ -122,7 +122,7 @@ Flags:
 
 | Flag | Description |
 |------|-------------|
-| `-prod` | Production mode (config via `APP_CONFIG`) |
+| `-prod` | Production mode (default `false`) |
 | `-banner` | Show or hide banner (default `true`) |
 
 Development example without banner:

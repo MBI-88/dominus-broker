@@ -12,20 +12,20 @@ import (
 	"github.com/valyala/fasthttp"
 )
 
-type apMiddleware struct {
+type checkToken struct {
 	token []byte
 	log   event.Event
 }
 
 func NewMiddlewareApiToken(t string, log event.Event) Middlewares {
-	return &apMiddleware{
+	return &checkToken{
 		token: []byte(t),
 		log:   log,
 	}
 }
 
-func (a *apMiddleware) CheckMiddleware(ctx *fasthttp.RequestCtx) error {
-	if t, ok := a.log.CheckID(ctx).(*fasthttp.RequestCtx); ok {
+func (c *checkToken) CheckMiddleware(ctx *fasthttp.RequestCtx) error {
+	if t, ok := c.log.CheckID(ctx).(*fasthttp.RequestCtx); ok {
 		ctx = t
 	}
 	path := string(ctx.RequestURI())
@@ -34,9 +34,9 @@ func (a *apMiddleware) CheckMiddleware(ctx *fasthttp.RequestCtx) error {
 	}
 	token := ctx.Request.Header.Peek(enum.X_API_KEY)
 	hashedToken := sha256.Sum256(token)
-	hashedKey := sha256.Sum256(a.token)
+	hashedKey := sha256.Sum256(c.token)
 	if subtle.ConstantTimeCompare(hashedKey[:], hashedToken[:]) == 0 {
-		a.log.WriteLog(ctx, enum.ERROR, "apMiddleware.CheckMiddleware", enum.MATCH_TOKEN)
+		c.log.WriteLog(ctx, enum.ERROR, "checkToken.CheckMiddleware", enum.MATCH_TOKEN)
 		return fmt.Errorf(enum.MATCH_TOKEN)
 	}
 	return nil
