@@ -18,6 +18,7 @@ module "dominus_container" {
   container_cpu_resources    = var.dominus_container_cpu_resources
   container_memory_resources = var.dominus_container_memory_resources
   container_healcheck        = var.dominus_container_healcheck
+  container_env              = var.dominus_container_env
 
   container_volume_mounts = [
     {
