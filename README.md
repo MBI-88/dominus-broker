@@ -67,7 +67,7 @@ Detailed design and file-level notes live under **[`doc/`](doc/)**:
 cmd/api/              # Entrypoint (flags -prod, -banner)
 config/               # Configuration types
 doc/                  # Technical documentation (see Documentation above)
-env/                  # env.dev.json, env.prod.json, entrypoint
+env/                  # env.dev.json, env.prod.json; legacy entrypoint.sh is deprecated (container runs dominus directly)
 internal/
   application/        # Use cases (broker, sqs)
   domain/             # Entities and ports (repositories)
@@ -122,7 +122,7 @@ Flags:
 
 | Flag | Description |
 |------|-------------|
-| `-prod` | Production mode (config via `APP_CONFIG`) |
+| `-prod` | Production mode (default `false`) |
 | `-banner` | Show or hide banner (default `true`) |
 
 Development example without banner:

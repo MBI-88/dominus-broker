@@ -54,3 +54,12 @@ variable "dominus_container_healcheck" {
 variable "dominus_github_token" {
   type = string
 }
+
+variable "dominus_container_env" {
+  type = list(string) 
+  default = [
+    "PROD=false",
+    "BANNER=true",
+    "APP_CONFIG={\"grpc_config\":{\"port\":5000,\"api_token\":\"dominus-api-key-1233464687\"},\"rest_config\":{\"port\":8000,\"api_token\":\"dominus_example_@10102024KeyServerToken\",\"allow_origins\":\"0.0.0.0/0\"},\"cert_config\":{\"key_file\":\"./certs/cert.key\",\"ssl_ca_cert\":\"./certs/ca_cert.pem\",\"ssl_cert\":\"./certs/cert.pem\"},\"redis_config\":{\"port\":6379,\"memory_db\":0,\"checker_db\":1,\"host\":\"localhost\",\"password\":\"dominus\",\"tls\":false,\"username\":\"dominus\",\"idem_potency_ex\":10,\"stream_id\":\"consumer\",\"group_id\":\"consumer-group\"},\"log_config\":{\"log_mode\":\"cmd\",\"log_url\":\"\"}}"
+  ]
+}
