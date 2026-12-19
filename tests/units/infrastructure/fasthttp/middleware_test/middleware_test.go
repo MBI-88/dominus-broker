@@ -58,7 +58,7 @@ func TestCheckMiddleware(t *testing.T) {
 			CheckID(gomock.Any()).
 			Return(ctx)
 		lgMock.EXPECT().
-			WriteLog(gomock.Any(), enum.ERROR, "apMiddleware.CheckMiddleware", enum.MATCH_TOKEN).
+			WriteLog(gomock.Any(), enum.ERROR, "checkToken.CheckMiddleware", enum.MATCH_TOKEN).
 			Do(func(any, string, string, string) {
 				close(done)
 			})
