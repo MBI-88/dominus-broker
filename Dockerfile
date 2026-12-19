@@ -10,7 +10,7 @@ RUN apk add --no-cache git
 
 RUN git config --global url."https://x-access-token:${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"
 
-RUN go mod download && \
+RUN go mod tidy && \
     CGO_ENABLED=0 GOOS=linux go build  -ldflags="-s -w" -o ./dominus cmd/api/main.go
 
 
