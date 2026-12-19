@@ -23,13 +23,10 @@ ENV BANNER=true
 
 RUN mkdir -p /etc/dominus/certs
 COPY --from=builder /app/dominus ./dominus
-COPY --from=builder /app/env ./env
 COPY --from=builder /app/certs /etc/dominus/certs
 
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup && \
     chown appuser:appgroup /app
-
-RUN apk add --no-cache dos2unix && dos2unix ./env/entrypoint.sh
 
 USER appuser
 EXPOSE 8000
